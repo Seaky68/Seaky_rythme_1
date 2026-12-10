@@ -37,6 +37,13 @@ La vidéo arrive sur Telegram avec sa légende. Elle reste aussi téléchargeabl
   Couleurs de texte : `blanc`, `rouge`, `orange`, `bleu`.
 - **Le groove** : `trajet_tuyau_deg` (retard de chaque tuyau, en degrés de vilebrequin) et `force_tuyau`
   (puissance de chaque pulsation). Plus l'écart entre `court` et `long` est grand, plus ça « boite ».
+- **Musique synthwave / cyberpunk** (`pipeline/synthwave.py`) : 120 BPM, en La mineur (Am - F - C - G).
+  Au ralenti, ce sont les pistons qui jouent la basse techno et la grosse caisse : le beat est calé sur le son entendu, le côté tuyau long tombe une double croche plus tard. Une mesure = un cycle moteur.
+  Les couches arrivent une par une (nappe, basse, arpège, grosse caisse, caisse claire « gated » années 80, lead),
+  l'accélération fait monter la tension, le retour à vitesse réelle lâche tout, et tout coupe sur l'impact final.
+  Variables `MUSIQUE` (`non` pour l'enlever) et `VOLUME_MUSIQUE` (1 par défaut, 0.6 = plus discret).
+- **Bruitages moteur** (`pipeline/musique.py`) : nappe d'harmoniques du moteur, « vroap » à chaque explosion au ralenti,
+  sifflement à pleine vitesse, impact final. Variables `AMBIANCE` (`non` pour l'enlever) et `VOLUME_AMBIANCE`.
 - **Variable** `CONCURRENCE` (onglet Variables) : laissez 1. Au-delà, le rendu 3D sans carte graphique produit des images cassées.
 
 ## À savoir

@@ -11,7 +11,7 @@
     "2": {"cote": "gauche", "tuyau": "long"},
     "4": {"cote": "gauche", "tuyau": "long"}
   },
-  "trajet_tuyau_deg": {"court": 45, "long": 120},
+  "trajet_tuyau_deg": {"court": 45, "long": 90},
   "force_tuyau": {"court": 1.0, "long": 0.62},
   "legende_tiktok": "Pourquoi un boxer Subaru gronde comme ça ? 🔊 Écoute jusqu'au bout. #moteur #subaru #boxer #mecanique #asmr",
   "scenes": [

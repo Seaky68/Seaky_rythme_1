@@ -1,4 +1,6 @@
 """Fabrique la bande-son à partir des explosions calculées : le rythme vient de la mécanique."""
+import os
+
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -22,6 +24,10 @@ def passe_bande(x, f1, f2):
 BRUIT = rng.standard_normal(SR)
 BRUIT_GRAVE = passe_bas(BRUIT, 700)
 BRUIT_AIGU = passe_haut(BRUIT, 2500)
+
+
+def hz_midi(m):
+    return 440.0 * 2 ** ((m - 69) / 12)
 
 
 def boum(tr_min, force, lent):
@@ -51,6 +57,29 @@ def boum(tr_min, force, lent):
     return s * att * force
 
 
+GRILLE_BASSE = [33, 29, 36, 31]  # La, Fa, Do, Sol (une mesure = un cycle moteur au ralenti)
+
+
+def basse_techno(f, force, ecart, long_):
+    """Une explosion au ralenti jouée comme une basse techno : attaque sèche, grave saturé, filtre qui se ferme."""
+    L = min(0.42, max(0.06, ecart * 0.92))
+    n = int(L * SR)
+    t = np.arange(n) / SR
+    fi = f * (1 + 1.5 * np.exp(-t / 0.01))  # petit « punch » de hauteur
+    ph = np.cumsum(fi) / SR
+    sinus = np.sin(2 * np.pi * ph)
+    dent = 2 * (ph % 1.0) - 1
+    dent = passe_bas(dent, 260 if long_ else 420)
+    corps = sinus * 0.8 + dent * 0.9
+    if not long_:  # le côté tuyau court frappe comme une grosse caisse
+        fk = 48 + 120 * np.exp(-t / 0.02)
+        corps += np.sin(2 * np.pi * np.cumsum(fk) / SR) * np.exp(-t / 0.09) * 1.1
+    env = np.minimum(1, t / 0.002) * np.exp(-t / (0.11 if long_ else 0.15))
+    rel = min(n, int(0.012 * SR))
+    env[-rel:] *= np.linspace(1, 0, rel)
+    return np.tanh(corps * env * 2.2) * force
+
+
 def tic(niveau):
     n = int(0.012 * SR)
     t = np.arange(n) / SR
@@ -69,16 +98,28 @@ def fabriquer(plan, courbes, chemin):
     def lenteur(r):
         return float(np.clip(1 - np.log(r / r_lent) / np.log(r_max / r_lent) * 1.6, 0, 1))
 
+    # grille : le temps 1 tombe sur le son entendu du cylindre 1 au début du ralenti
+    lents = [x for x in plan["scenes"] if x["tr_min"] <= r_lent * 1.01]
+    debut_lent = lents[1]["debut"] if len(lents) > 1 else 0
+    uns = [x["entendu"] for x in plan["evenements"] if x["cyl"] == 1 and x["entendu"] >= debut_lent]
+    ancre = uns[0] if uns else 0.0
+    plan["ancre_grille"] = ancre
+
     for e in plan["evenements"]:
         r = e["tr_min"]
         le = lenteur(r)
-        k = boum(r, e["force"], le)
+        ecart = 60 / r / 2
+        if 1 / ecart < 18:
+            mes = int(np.floor((e["entendu"] - ancre + 0.05) / 2.0)) % 4
+            k = basse_techno(hz_midi(GRILLE_BASSE[mes]), e["force"], ecart, e["tuyau"] == "long")
+        else:
+            k = boum(r, e["force"], le)
         i = int(e["entendu"] * SR)
         j = min(N, i + len(k))
         if i < N:
             moteur[i:j] += k[: j - i]
         # tic mécanique (allumage, à l'heure) : bien audible au ralenti
-        niv = 0.18 * le + 0.02
+        niv = 0.03 * le + 0.015
         c = tic(niv)
         i = int(e["allumage"] * SR)
         j = min(N, i + len(c))
@@ -107,9 +148,19 @@ def fabriquer(plan, courbes, chemin):
     ir_t = np.arange(int(1.4 * SR)) / SR
     ir = passe_bas(rng.standard_normal(len(ir_t)), 3000) * np.exp(-ir_t / 0.35)
     ir /= np.sqrt(np.sum(ir ** 2))
-    rev = fftconvolve(moteur * lent_s, ir)[:N] * 0.35
+    rev = fftconvolve(moteur * lent_s, ir)[:N] * 0.12
 
     mix = moteur + rev + meca
+
+    # Ambiance « moteur musical » (nappe d'harmoniques, vroap, sifflement, impact final). AMBIANCE=non pour l'enlever
+    if (os.environ.get("AMBIANCE") or "oui").lower() != "non":
+        from musique import fabriquer_ambiance
+        avec_musique = (os.environ.get("MUSIQUE") or "oui").lower() != "non"
+        amb, coupe = fabriquer_ambiance(plan, courbes, N, nappe_g=0.35 if avec_musique else 1.0)
+        amb += fftconvolve(amb, ir)[:N] * 0.15
+        mix = mix * coupe + amb * float(os.environ.get("VOLUME_AMBIANCE") or 1.0)
+    else:
+        coupe = np.ones(N)
 
     # Souffles aux changements de vitesse + impact grave au retour à la vitesse réelle
     prec = None
@@ -125,15 +176,26 @@ def fabriquer(plan, courbes, chemin):
                 n = int(1.5 * SR)
                 t = np.arange(n) / SR
                 sub = np.sin(2 * np.pi * (38 + 30 * np.exp(-t / 0.08)) * t) * np.exp(-t / 0.5) * 0.7
-                mix[i:i + n] += sub[: N - i]
+                mix[i:i + n] += sub[: N - i] * coupe[i:i + n][: len(sub)]
         prec = s["tr_min"]
 
     mix = passe_haut(mix, 28)
     mix = passe_bas(mix, 6000)
     mix /= np.percentile(np.abs(mix), 99.7) + 1e-9
-    mix = np.tanh(mix * 0.9) * 0.89
+    sortie = np.stack([mix, mix]) * 0.8
+
+    # Musique synthwave calée sur l'allumage (MUSIQUE=non pour l'enlever)
+    if (os.environ.get("MUSIQUE") or "oui").lower() != "non":
+        from synthwave import fabriquer_synthwave
+        t_coupe = plan["scenes"][-1]["debut"] + 0.15
+        mus = fabriquer_synthwave(plan, N, t_coupe)
+        mus /= np.percentile(np.abs(mus), 99.7) + 1e-9
+        sortie += mus * 0.3 * float(os.environ.get("VOLUME_MUSIQUE") or 1.0)
+
+    sortie /= np.percentile(np.abs(sortie), 99.8) + 1e-9
+    sortie = np.tanh(sortie * 0.95) * 0.89
     fin = int(duree * SR)
-    mix = mix[:fin]
+    sortie = sortie[:, :fin]
     f = int(0.25 * SR)
-    mix[-f:] *= np.linspace(1, 0, f)
-    wavfile.write(chemin, SR, (mix * 32767).astype(np.int16))
+    sortie[:, -f:] *= np.linspace(1, 0, f)
+    wavfile.write(chemin, SR, (sortie.T * 32767).astype(np.int16))
