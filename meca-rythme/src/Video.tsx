@@ -1,9 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
-import {Scene3D, projeter} from './engine/Scene3D';
-import {CYLS, Moteur} from './engine/model';
-import {COULEURS, COULEUR_CYL, PlanVideo, flamme, sceneA, thetaA, trMinA} from './donnees';
+import {Scene3D, creerMoteur, projeter} from './engine/Scene3D';
+import {COULEURS, couleurCyl, PlanVideo, flamme, sceneA, thetaA, trMinA} from './donnees';
 
 const polices = `
 @font-face { font-family: 'Titre'; src: url('${staticFile('fonts/ArchivoBlack.woff2')}') format('woff2'); }
@@ -12,8 +11,8 @@ const polices = `
 `;
 
 let ancres: Record<string, THREE.Vector3> | null = null;
-function lesAncres() {
-  if (!ancres) ancres = new Moteur().ancres;
+function lesAncres(plan: PlanVideo) {
+  if (!ancres) ancres = creerMoteur(plan).ancres;
   return ancres;
 }
 
@@ -41,7 +40,7 @@ const Hud: React.FC<{plan: PlanVideo; f: number}> = ({plan, f}) => {
   const th = thetaA(plan, f);
   const changement = i > 0 && Math.abs(Math.log(s.tr_min / plan.scenes[i - 1].tr_min)) > 0.3 && t - s.debut < 0.9;
   const label = changement && s.tr_min < plan.scenes[i - 1].tr_min ? 'RALENTISSEMENT' : changement ? 'ACCÉLÉRATION' : s.hud;
-  const exp = (rpm / 60) * 2;
+  const exp = (rpm / 60) * (plan.cyls.length / 2);
   const fmt = (n: number) => Math.round(n).toLocaleString('fr-FR').replace(/ | /g, ' ');
   return (
     <div style={{position: 'absolute', top: 1190, left: 66, fontFamily: 'Mono', color: '#fff', textShadow: '0 2px 6px rgba(0,0,0,0.8)'}}>
@@ -49,11 +48,11 @@ const Hud: React.FC<{plan: PlanVideo; f: number}> = ({plan, f}) => {
       <div style={{fontWeight: 500, fontSize: 27, marginTop: 6, opacity: 0.9, letterSpacing: 1}}>
         {fmt(rpm)} TR/MIN&nbsp;&nbsp;&nbsp;{exp < 10 ? exp.toFixed(1).replace('.', ',') : fmt(exp)} EXPLOSIONS/S
       </div>
-      <div style={{display: 'flex', gap: 22, marginTop: 22}}>
-        {[1, 2, 3, 4].map((n) => {
-          const c = CYLS.find((c) => c.num === n)!;
+      <div style={{display: 'flex', gap: plan.cyls.length > 5 ? 12 : 22, marginTop: 22}}>
+        {plan.cyls.map((c) => {
+          const n = c.num;
           const allume = flamme(th, c.decalage) > 0.3;
-          const coul = COULEUR_CYL[n];
+          const coul = couleurCyl(plan, n);
           return (
             <div key={n} style={{width: 46, height: 46, borderRadius: 23, border: `3px solid ${coul}`, background: allume ? coul : 'rgba(0,0,0,0.35)', color: allume ? '#111' : '#ddd', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 700, boxShadow: allume ? `0 0 22px ${coul}` : 'none'}}>
               {n}
@@ -70,7 +69,7 @@ const Etiquettes: React.FC<{plan: PlanVideo; f: number}> = ({plan, f}) => {
   const {s} = sceneA(plan, t);
   const depuis = t - s.debut;
   if (!s.etiquettes.length) return null;
-  const A = lesAncres();
+  const A = lesAncres(plan);
   return (
     <AbsoluteFill>
       {s.etiquettes.map(([cle, txt], i) => {
@@ -108,7 +107,8 @@ const Diagramme: React.FC<{plan: PlanVideo; f: number}> = ({plan, f}) => {
   const x0 = t - fen * 0.78;
   const X = (tt: number) => 110 + ((tt - x0) / fen) * (Wd - 120);
   const lents = plan.evenements.filter((e) => e.tr_min < 200);
-  const court = lents.filter((e) => e.tuyau === 'court').map((e) => e.entendu - e.allumage);
+  const ref = lents.some((e) => e.tuyau === 'court') ? lents.filter((e) => e.tuyau === 'court') : lents;
+  const court = ref.map((e) => e.entendu - e.allumage);
   const aLHeure = court.length ? court.reduce((a, b) => a + b, 0) / court.length : 0.1;
   const vis = plan.evenements.filter((e) => e.allumage > x0 - 0.5 && e.allumage < t + 0.1);
   const op = interpolate(t - s.debut, [0, 0.3], [0, 1], {extrapolateRight: 'clamp'});
@@ -123,7 +123,7 @@ const Diagramme: React.FC<{plan: PlanVideo; f: number}> = ({plan, f}) => {
       </defs>
       <g clipPath="url(#zone)">
         {vis.map((e, k) => {
-          const coul = COULEUR_CYL[e.cyl];
+          const coul = couleurCyl(plan, e.cyl);
           return (
             <g key={k}>
               {e.allumage <= t && <rect x={X(e.allumage) - 4} y={38} width={8} height={34} fill={coul} />}

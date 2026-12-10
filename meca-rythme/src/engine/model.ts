@@ -70,6 +70,7 @@ function texLueur() {
 }
 
 export class Moteur {
+  cyls = CYLS;
   scene = new THREE.Scene();
   racine = new THREE.Group();
   vilo = new THREE.Group();

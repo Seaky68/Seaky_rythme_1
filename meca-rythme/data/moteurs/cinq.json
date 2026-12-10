@@ -1,0 +1,253 @@
+{
+ "id": "cinq",
+ "titre": "Le 5 cylindres Audi",
+ "tr_min_reel": 3480,
+ "ralenti": 58,
+ "trajet_tuyau_deg": {
+  "normal": 45
+ },
+ "legende_tiktok": "Pourquoi le 5 cylindres Audi sonne comme ça ? 🎧 Au casque. #audi #quattro #5cylindres #mecanique #asmr",
+ "geometrie": {
+  "type": "ligne",
+  "echappement": "un_cote",
+  "cylindres": [
+   {
+    "num": 1,
+    "banc": "c",
+    "x": 2.0,
+    "allumage": 0,
+    "couleur": "orange",
+    "pan": -0.7
+   },
+   {
+    "num": 2,
+    "banc": "c",
+    "x": 1.0,
+    "allumage": 144,
+    "couleur": "orange",
+    "pan": -0.35
+   },
+   {
+    "num": 3,
+    "banc": "c",
+    "x": 0.0,
+    "allumage": 576,
+    "couleur": "rouge",
+    "pan": 0
+   },
+   {
+    "num": 4,
+    "banc": "c",
+    "x": -1.0,
+    "allumage": 288,
+    "couleur": "bleu",
+    "pan": 0.35
+   },
+   {
+    "num": 5,
+    "banc": "c",
+    "x": -2.0,
+    "allumage": 432,
+    "couleur": "bleu",
+    "pan": 0.7
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "duree": 3.0,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "POURQUOI LE 5 CYLINDRES",
+     "blanc"
+    ],
+    [
+     "AUDI SONNE COMME ÇA ?",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.0,
+   "vitesse": "ralenti",
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "RALENTI x58",
+     "blanc"
+    ]
+   ],
+   "hud": "RALENTI"
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus_avant",
+   "texte": [
+    [
+     "5 CYLINDRES EN LIGNE",
+     "blanc"
+    ],
+    [
+     "UN DE PLUS QU'UN 4",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "orbite_cote",
+   "texte": [
+    [
+     "UNE EXPLOSION TOUS LES 144°",
+     "blanc"
+    ],
+    [
+     "720° ÷ 5",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus",
+   "texte": [
+    [
+     "ORDRE D'ALLUMAGE : 1-2-4-5-3",
+     "blanc"
+    ],
+    [
+     "VOISINS, PUIS ÉLOIGNÉS",
+     "bleu"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "5 COUPS PAR CYCLE",
+     "blanc"
+    ],
+    [
+     "SUR UN BEAT À 4 TEMPS",
+     "orange"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "5 CONTRE 4 :",
+     "blanc"
+    ],
+    [
+     "UN POLYRYTHME",
+     "rouge"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "sous_collecteurs",
+   "texte": [
+    [
+     "AU CASQUE, LE SON",
+     "blanc"
+    ],
+    [
+     "SE BALADE DE 1 À 5",
+     "bleu"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "collecteur",
+     "COLLECTEUR"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 2,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x2",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 4,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x4",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.8,
+   "vitesse": 8,
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "x8 : 20 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.2,
+   "vitesse": "reel",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "145 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_dessus",
+   "texte": [
+    [
+     "LE SON MYTHIQUE",
+     "blanc"
+    ],
+    [
+     "DES AUDI QUATTRO",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "QUEL MOTEUR ENSUITE ?",
+     "blanc"
+    ]
+   ]
+  }
+ ]
+}

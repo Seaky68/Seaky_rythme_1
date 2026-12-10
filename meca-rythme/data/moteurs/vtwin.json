@@ -1,0 +1,241 @@
+{
+ "id": "vtwin",
+ "titre": "Le potato-potato de la Harley",
+ "tr_min_reel": 960,
+ "ralenti": 16,
+ "trajet_tuyau_deg": {
+  "normal": 45
+ },
+ "legende_tiktok": "Pourquoi une Harley fait « potato-potato » ? 🔊 Écoute jusqu'au bout. #moto #harleydavidson #vtwin #mecanique #asmr",
+ "geometrie": {
+  "type": "V",
+  "angle_v": 45,
+  "echappement": "un_cote",
+  "cylindres": [
+   {
+    "num": 1,
+    "banc": "d",
+    "x": 0.0,
+    "allumage": 0,
+    "couleur": "orange",
+    "pan": -0.5
+   },
+   {
+    "num": 2,
+    "banc": "g",
+    "x": 0.0,
+    "allumage": 315,
+    "couleur": "bleu",
+    "pan": 0.5,
+    "force": 0.9
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "duree": 3.0,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "POURQUOI UNE HARLEY FAIT",
+     "blanc"
+    ],
+    [
+     "« POTATO-POTATO » ?",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.0,
+   "vitesse": "ralenti",
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "RALENTI x16",
+     "blanc"
+    ]
+   ],
+   "hud": "RALENTI"
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus_avant",
+   "texte": [
+    [
+     "UN V À 45°",
+     "blanc"
+    ],
+    [
+     "2 CYLINDRES,",
+     "blanc"
+    ],
+    [
+     "1 SEUL MANETON",
+     "orange"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "vilebrequin",
+     "MANETON COMMUN"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "orbite_cote",
+   "texte": [
+    [
+     "IMPOSSIBLE D'ALLUMER",
+     "blanc"
+    ],
+    [
+     "À ÉGALE DISTANCE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "UNE EXPLOSION,",
+     "orange"
+    ],
+    [
+     "L'AUTRE 315° PLUS TARD…",
+     "bleu"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus",
+   "texte": [
+    [
+     "PUIS UNE PAUSE DE 405°",
+     "blanc"
+    ],
+    [
+     "PO-TA-TO, PO-TA-TO",
+     "rouge"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "sous_collecteurs",
+   "texte": [
+    [
+     "UN COUP, UN COUP… PAUSE",
+     "blanc"
+    ],
+    [
+     "LE RYTHME BOITE",
+     "rouge"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "collecteur",
+     "COLLECTEUR"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "HARLEY A MÊME VOULU",
+     "blanc"
+    ],
+    [
+     "DÉPOSER CE SON EN 1994",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 2,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x2",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 4,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x4",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.8,
+   "vitesse": 8,
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "x8 : 8 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.2,
+   "vitesse": "reel",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "16 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_dessus",
+   "texte": [
+    [
+     "ÇA, C'EST LE",
+     "blanc"
+    ],
+    [
+     "POTATO-POTATO",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "QUEL MOTEUR ENSUITE ?",
+     "blanc"
+    ]
+   ]
+  }
+ ]
+}

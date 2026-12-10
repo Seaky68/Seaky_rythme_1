@@ -1,0 +1,290 @@
+{
+ "id": "v8",
+ "titre": "Le glouglou du V8 américain",
+ "tr_min_reel": 3000,
+ "ralenti": 50,
+ "trajet_tuyau_deg": {
+  "normal": 45
+ },
+ "legende_tiktok": "Pourquoi un V8 américain fait ce glouglou ? 🎧 Écoute au casque. #v8 #musclecar #chevrolet #mecanique #asmr",
+ "geometrie": {
+  "type": "V",
+  "angle_v": 90,
+  "echappement": "par_banc",
+  "cylindres": [
+   {
+    "num": 1,
+    "banc": "g",
+    "x": 1.5,
+    "allumage": 0,
+    "couleur": "orange",
+    "pan": -0.8,
+    "note": 0
+   },
+   {
+    "num": 2,
+    "banc": "d",
+    "x": 1.15,
+    "allumage": 630,
+    "couleur": "bleu",
+    "pan": 0.8,
+    "note": 12
+   },
+   {
+    "num": 3,
+    "banc": "g",
+    "x": 0.5,
+    "allumage": 270,
+    "couleur": "orange",
+    "pan": -0.8,
+    "note": 0
+   },
+   {
+    "num": 4,
+    "banc": "d",
+    "x": 0.15,
+    "allumage": 180,
+    "couleur": "bleu",
+    "pan": 0.8,
+    "note": 12
+   },
+   {
+    "num": 5,
+    "banc": "g",
+    "x": -0.5,
+    "allumage": 450,
+    "couleur": "orange",
+    "pan": -0.8,
+    "note": 0
+   },
+   {
+    "num": 6,
+    "banc": "d",
+    "x": -0.85,
+    "allumage": 360,
+    "couleur": "bleu",
+    "pan": 0.8,
+    "note": 12
+   },
+   {
+    "num": 7,
+    "banc": "g",
+    "x": -1.5,
+    "allumage": 540,
+    "couleur": "orange",
+    "pan": -0.8,
+    "note": 0
+   },
+   {
+    "num": 8,
+    "banc": "d",
+    "x": -1.85,
+    "allumage": 90,
+    "couleur": "bleu",
+    "pan": 0.8,
+    "note": 12
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "duree": 3.0,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "POURQUOI UN V8 AMÉRICAIN",
+     "blanc"
+    ],
+    [
+     "FAIT CE GLOUGLOU ?",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.0,
+   "vitesse": "ralenti",
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "RALENTI x50",
+     "blanc"
+    ]
+   ],
+   "hud": "RALENTI"
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus_avant",
+   "texte": [
+    [
+     "8 CYLINDRES EN V À 90°",
+     "blanc"
+    ],
+    [
+     "VILEBREQUIN EN CROIX",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "orbite_cote",
+   "texte": [
+    [
+     "UNE EXPLOSION TOUS LES 90°",
+     "blanc"
+    ],
+    [
+     "PARFAITEMENT RÉGULIER",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus",
+   "texte": [
+    [
+     "ORDRE D'ALLUMAGE",
+     "blanc"
+    ],
+    [
+     "1-8-4-3-6-5-7-2",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "sous_collecteurs",
+   "texte": [
+    [
+     "MAIS CHAQUE CÔTÉ A",
+     "blanc"
+    ],
+    [
+     "SON PROPRE ÉCHAPPEMENT",
+     "bleu"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "collecteur_g",
+     "CÔTÉ GAUCHE"
+    ],
+    [
+     "collecteur_d",
+     "CÔTÉ DROIT"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "CÔTÉ GAUCHE : 270°, 180°,",
+     "orange"
+    ],
+    [
+     "90°, 180°… IRRÉGULIER",
+     "orange"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "CHAQUE CÔTÉ BOITE :",
+     "blanc"
+    ],
+    [
+     "C'EST LE GLOUGLOU",
+     "rouge"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 2,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x2",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 4,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x4",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.8,
+   "vitesse": 8,
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "x8 : 32 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.2,
+   "vitesse": "reel",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "200 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_dessus",
+   "texte": [
+    [
+     "ÉCOUTE AU CASQUE :",
+     "blanc"
+    ],
+    [
+     "GAUCHE ET DROITE BOITENT",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "QUEL MOTEUR ENSUITE ?",
+     "blanc"
+    ]
+   ]
+  }
+ ]
+}

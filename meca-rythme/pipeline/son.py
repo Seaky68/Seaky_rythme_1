@@ -105,19 +105,25 @@ def fabriquer(plan, courbes, chemin):
     ancre = uns[0] if uns else 0.0
     plan["ancre_grille"] = ancre
 
+    ncyl = max(1, len(plan.get("cyls") or [0, 0, 0, 0]))
+    droite = np.zeros(N)  # le moteur est en stéréo : chaque cylindre peut avoir sa place (pan)
     for e in plan["evenements"]:
         r = e["tr_min"]
         le = lenteur(r)
-        ecart = 60 / r / 2
+        ecart = (720 / ncyl) / (r / 60 * 360)  # temps moyen entre deux explosions
         if 1 / ecart < 18:
             mes = int(np.floor((e["entendu"] - ancre + 0.05) / 2.0)) % 4
-            k = basse_techno(hz_midi(GRILLE_BASSE[mes]), e["force"], ecart, e["tuyau"] == "long")
+            k = basse_techno(hz_midi(GRILLE_BASSE[mes] + e.get("note", 0)), e["force"], ecart, e.get("faible", False))
         else:
             k = boum(r, e["force"], le)
+        pan = float(e.get("pan", 0.0)) * (0.6 + 0.4 * le)
+        gl = np.cos((pan + 1) * np.pi / 4) * np.sqrt(2)
+        gd = np.sin((pan + 1) * np.pi / 4) * np.sqrt(2)
         i = int(e["entendu"] * SR)
         j = min(N, i + len(k))
         if i < N:
-            moteur[i:j] += k[: j - i]
+            moteur[i:j] += k[: j - i] * gl
+            droite[i:j] += k[: j - i] * gd
         # tic mécanique (allumage, à l'heure) : bien audible au ralenti
         niv = 0.03 * le + 0.015
         c = tic(niv)
@@ -139,18 +145,20 @@ def fabriquer(plan, courbes, chemin):
     # Niveau : le grondement final doit être le plus fort (compression lente qui garde le rythme)
     lent_s = np.clip(1 - np.log(np.maximum(r_s, 1) / r_lent) / np.log(r_max / r_lent), 0, 1)
     w = int(0.5 * SR)
-    env = np.sqrt(np.convolve(moteur ** 2, np.ones(w) / w, mode="same")) + 1e-4
+    env = np.sqrt(np.convolve(((moteur + droite) / 2) ** 2, np.ones(w) / w, mode="same")) + 1e-4
     env = np.maximum(env, np.percentile(env, 60) * 0.3)
     cible = 0.16 + 0.12 * (1 - lent_s)
-    moteur *= np.clip(cible / env, 0.1, 10)
+    gain = np.clip(cible / env, 0.1, 10)
+    moteur *= gain
+    droite *= gain
 
     # Réverbe (pièce), surtout présente au ralenti
     ir_t = np.arange(int(1.4 * SR)) / SR
     ir = passe_bas(rng.standard_normal(len(ir_t)), 3000) * np.exp(-ir_t / 0.35)
     ir /= np.sqrt(np.sum(ir ** 2))
-    rev = fftconvolve(moteur * lent_s, ir)[:N] * 0.12
+    rev = fftconvolve((moteur + droite) / 2 * lent_s, ir)[:N] * 0.12
 
-    mix = moteur + rev + meca
+    mix = np.stack([moteur, droite]) + rev + meca
 
     # Ambiance « moteur musical » (nappe d'harmoniques, vroap, sifflement, impact final). AMBIANCE=non pour l'enlever
     if (os.environ.get("AMBIANCE") or "oui").lower() != "non":
@@ -170,19 +178,19 @@ def fabriquer(plan, courbes, chemin):
             n = int(0.8 * SR)
             env = np.sin(np.linspace(0, np.pi, n)) ** 2
             w = passe_bande(rng.standard_normal(n), 300, 4000) * env * 0.12
-            mix[i:i + n] += w[: N - i]
+            mix[:, i:i + n] += w[: N - i]
             if s["tr_min"] >= r_max * 0.99:
                 i = int(s["debut"] * SR)
                 n = int(1.5 * SR)
                 t = np.arange(n) / SR
                 sub = np.sin(2 * np.pi * (38 + 30 * np.exp(-t / 0.08)) * t) * np.exp(-t / 0.5) * 0.7
-                mix[i:i + n] += sub[: N - i] * coupe[i:i + n][: len(sub)]
+                mix[:, i:i + n] += sub[: N - i] * coupe[i:i + n][: len(sub)]
         prec = s["tr_min"]
 
     mix = passe_haut(mix, 28)
     mix = passe_bas(mix, 6000)
     mix /= np.percentile(np.abs(mix), 99.7) + 1e-9
-    sortie = np.stack([mix, mix]) * 0.8
+    sortie = mix * 0.8
 
     # Musique synthwave calée sur l'allumage (MUSIQUE=non pour l'enlever)
     if (os.environ.get("MUSIQUE") or "oui").lower() != "non":

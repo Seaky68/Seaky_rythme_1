@@ -22,6 +22,8 @@ export type PlanVideo = {
   scenes: Scene[];
   evenements: Evenement[];
   audio?: string;
+  cyls: {num: number; decalage: number; couleur: string}[];
+  geometrie?: any;
 };
 
 export function sceneA(p: PlanVideo, t: number) {
@@ -52,4 +54,7 @@ export const COULEURS: Record<string, string> = {
   orange: '#f2a35e',
   bleu: '#5fd6e2',
 };
-export const COULEUR_CYL: Record<number, string> = {1: '#f2a35e', 3: '#f2a35e', 2: '#5fd6e2', 4: '#5fd6e2'};
+export function couleurCyl(p: PlanVideo, num: number) {
+  const c = p.cyls?.find((c) => c.num === num);
+  return COULEURS[c?.couleur ?? 'orange'] ?? '#f2a35e';
+}

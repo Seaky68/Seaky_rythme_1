@@ -2,16 +2,22 @@ import React, {useLayoutEffect, useRef} from 'react';
 import {continueRender, delayRender, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
-import {CYLS, Moteur} from './model';
+import {Moteur} from './model';
+import {MoteurGenerique} from './generique';
 import {poseCamera} from './camera';
 import {PlanVideo, flamme, sceneA, thetaA, trMinA} from '../donnees';
 
 const W = 720;
 const H = 1280;
 
-type Ctx = {r: THREE.WebGLRenderer; m: Moteur; cam: THREE.PerspectiveCamera};
+type UnMoteur = Moteur | MoteurGenerique;
+type Ctx = {r: THREE.WebGLRenderer; m: UnMoteur; cam: THREE.PerspectiveCamera};
 
-function creer(canvas: HTMLCanvasElement): Ctx {
+export function creerMoteur(plan: PlanVideo): UnMoteur {
+  return plan.geometrie ? new MoteurGenerique(plan.geometrie) : new Moteur();
+}
+
+function creer(canvas: HTMLCanvasElement, plan: PlanVideo): Ctx {
   const r = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance'});
   r.setPixelRatio(1);
   r.setSize(W, H, false);
@@ -20,7 +26,7 @@ function creer(canvas: HTMLCanvasElement): Ctx {
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.shadowMap.enabled = true;
   r.shadowMap.type = THREE.PCFSoftShadowMap;
-  const m = new Moteur();
+  const m = creerMoteur(plan);
   const pm = new THREE.PMREMGenerator(r);
   m.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   m.scene.environmentIntensity = 0.55;
@@ -33,9 +39,9 @@ function poserTout(ctx: Ctx, plan: PlanVideo, f: number) {
   const {s, u} = sceneA(plan, t);
   const th = thetaA(plan, f);
   const rpm = trMinA(plan, f);
-  ctx.m.poser(th, (c) => flamme(th, c.decalage), s.tuyaux_egaux);
+  ctx.m.poser(th, (c: {decalage: number}) => flamme(th, c.decalage), s.tuyaux_egaux);
   // bulles de pression dans les tuyaux (seulement quand c'est assez lent pour les suivre)
-  CYLS.forEach((c, i) => {
+  ctx.m.cyls.forEach((c: {num: number}, i: number) => {
     if (rpm > 400) return ctx.m.bulle(i, -1, 0);
     let ev = null;
     for (const e of plan.evenements) {
@@ -45,7 +51,7 @@ function poserTout(ctx: Ctx, plan: PlanVideo, f: number) {
     if (!ev) return ctx.m.bulle(i, -1, 0);
     ctx.m.bulle(i, Math.min(1, (t - ev.allumage) / Math.max(1e-3, ev.entendu - ev.allumage)), ev.force);
   });
-  const secousse = rpm > 1500 ? 1 : 0;
+  const secousse = rpm > 900 ? 1 : 0;
   poseCamera(ctx.cam, s.plan, u, secousse, t);
 }
 
@@ -57,7 +63,7 @@ export const Scene3D: React.FC<{plan: PlanVideo}> = ({plan}) => {
   useLayoutEffect(() => {
     const h = delayRender('rendu 3D');
     // le rendu WebGL se fait hors écran ; l'image visible est une toile 2D (moyenne des sous-images)
-    if (!ctx.current) ctx.current = creer(document.createElement('canvas'));
+    if (!ctx.current) ctx.current = creer(document.createElement('canvas'), plan);
     const c = ctx.current;
     const g = ref.current!.getContext('2d')!;
     const dTheta = Math.abs(thetaA(plan, frame + 0.5) - thetaA(plan, frame));

@@ -68,31 +68,48 @@ def construire(moteur):
                 return s
         return scenes[-1]
 
-    # Explosions : chaque cylindre allume à son décalage dans le cycle
-    ordre = moteur["ordre_allumage"]
-    decalage = {cyl: i * CYCLE / len(ordre) for i, cyl in enumerate(ordre)}
+    # Cylindres : soit une géométrie complète (moteurs génériques), soit l'ancien format (boxer)
+    geo = moteur.get("geometrie")
+    cyls = []
+    if geo:
+        for c in geo["cylindres"]:
+            cyls.append({"num": c["num"], "decalage": float(c["allumage"]), "couleur": c.get("couleur", "orange"),
+                         "tuyau": c.get("tuyau", "normal"), "note": c.get("note", 0), "pan": c.get("pan", 0.0),
+                         "force": c.get("force", 1.0), "faible": bool(c.get("faible", False))})
+    else:
+        ordre = moteur["ordre_allumage"]
+        for i, n in enumerate(ordre):
+            info = moteur["cylindres"][str(n)]
+            cyls.append({"num": n, "decalage": i * CYCLE / len(ordre),
+                         "couleur": "orange" if info["tuyau"] == "court" else "bleu", "tuyau": info["tuyau"],
+                         "note": 0, "pan": 0.0, "force": moteur["force_tuyau"][info["tuyau"]],
+                         "faible": info["tuyau"] == "long"})
+    cyls.sort(key=lambda c: c["num"])
+    decalage = {c["num"]: c["decalage"] for c in cyls}
+    trajets = moteur.get("trajet_tuyau_deg", {})
     evenements = []
     tours_max = theta[-1]
-    for cyl, dec in decalage.items():
-        info = moteur["cylindres"][str(cyl)]
-        a = dec + CYCLE  # on laisse passer un cycle pour démarrer proprement
+    for c in cyls:
+        cyl = c["num"]
+        a = c["decalage"] + CYCLE  # on laisse passer un cycle pour démarrer proprement
         while a < tours_max:
             i = np.searchsorted(theta, a)
             if i >= len(temps):
                 break
             tf = float(temps[i])
             s = scene_a(tf)
-            if s.get("tuyaux_egaux"):
-                trajet = sum(moteur["trajet_tuyau_deg"].values()) / 2
-                force = sum(moteur["force_tuyau"].values()) / 2
-            else:
-                trajet = moteur["trajet_tuyau_deg"][info["tuyau"]]
-                force = moteur["force_tuyau"][info["tuyau"]]
+            trajet = trajets.get(c["tuyau"], 45)
+            force = c["force"]
+            if s.get("tuyaux_egaux") and trajets:
+                trajet = sum(trajets.values()) / len(trajets)
+                force = 0.81
             j = np.searchsorted(theta, a + trajet)
             th = float(temps[min(j, len(temps) - 1)])
             if tf < duree:
                 evenements.append({"cyl": cyl, "allumage": round(tf, 5), "entendu": round(th, 5),
-                                   "force": force, "tuyau": info["tuyau"], "tr_min": float(rpm[i])})
+                                   "force": force, "tuyau": c["tuyau"], "tr_min": float(rpm[i]),
+                                   "note": c["note"], "pan": c["pan"],
+                                   "faible": c["faible"] and not s.get("tuyaux_egaux")})
             a += CYCLE
     evenements.sort(key=lambda e: e["allumage"])
 
@@ -104,8 +121,8 @@ def construire(moteur):
         "theta": [round(float(x), 2) for x in theta[idx]],
         "tr_min": [round(float(x), 1) for x in rpm[idx]],
         "decalages": {str(k): v for k, v in decalage.items()},
-        "cylindres": moteur["cylindres"],
-        "trajet_tuyau_deg": moteur["trajet_tuyau_deg"],
+        "cyls": cyls,
+        "geometrie": geo,
         "scenes": [{k: s[k] for k in ("debut", "fin", "texte", "plan", "hud", "tr_min")} |
                    {"etiquettes": s.get("etiquettes", []), "diagramme": bool(s.get("diagramme")),
                     "tuyaux_egaux": bool(s.get("tuyaux_egaux"))} for s in scenes],

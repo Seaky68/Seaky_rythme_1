@@ -5,7 +5,17 @@ Le moteur est construit en 3D par le code, et **le son est calculé à partir de
 tombe pile au moment où le piston allume. Le décalage du tuyau long crée tout seul le « swing » du boxer.
 La vidéo finie arrive sur Telegram.
 
-Version 1 : le **boxer Subaru** (`data/moteurs/boxer.json`).
+Moteurs disponibles (un fichier par vidéo dans `data/moteurs/`) :
+
+| Fichier | Vidéo | Le rythme |
+|---|---|---|
+| `boxer.json` | Le grondement du boxer Subaru | tuyau long en retard d'une double croche |
+| `vtwin.json` | Le « potato-potato » de la Harley | 315° puis 405° : coup, coup… pause |
+| `v8.json` | Le glouglou du V8 américain | chaque côté boite (gauche/droite en stéréo, à l'octave) |
+| `cinq.json` | Le 5 cylindres Audi | 5 coups sur un beat à 4 temps (polyrythme) |
+
+À chaque lancement, le programme prend le moteur suivant qui n'est pas encore dans `data/historique.txt`.
+Pour en forcer un : **Run workflow** et tapez son nom (`v8`, `cinq`…) dans la case.
 
 ## Installation (une seule fois)
 
@@ -45,6 +55,16 @@ La vidéo arrive sur Telegram avec sa légende. Elle reste aussi téléchargeabl
 - **Bruitages moteur** (`pipeline/musique.py`) : nappe d'harmoniques du moteur, « vroap » à chaque explosion au ralenti,
   sifflement à pleine vitesse, impact final. Variables `AMBIANCE` (`non` pour l'enlever) et `VOLUME_AMBIANCE`.
 - **Variable** `CONCURRENCE` (onglet Variables) : laissez 1. Au-delà, le rendu 3D sans carte graphique produit des images cassées.
+
+## Ajouter un moteur
+
+Copiez `v8.json`, `vtwin.json` ou `cinq.json` et changez :
+- `geometrie` : `type` (`V` ou `ligne`), `angle_v`, `echappement` (`un_cote` ou `par_banc`) et un bloc par cylindre :
+  `banc` (`g`, `d` ou `c` pour un moteur en ligne), `x` (position le long du vilebrequin), `allumage`
+  (angle dans le cycle de 720°, d'après l'ordre d'allumage), `couleur`, et pour le son `pan` (-1 gauche, 1 droite),
+  `note` (demi-tons, 12 = octave) et `force`.
+- `tr_min_reel` et `ralenti` : gardez `tr_min_reel ÷ ralenti = 60` pour que le moteur tombe en rythme avec la musique.
+- `scenes` : les textes, plans et étiquettes (`collecteur`, `collecteur_g`, `collecteur_d`, `vilebrequin`, `cylindre_1`…).
 
 ## À savoir
 
