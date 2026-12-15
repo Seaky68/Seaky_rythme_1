@@ -1,0 +1,253 @@
+{
+ "id": "r1",
+ "titre": "La Yamaha R1 crossplane",
+ "tr_min_reel": 6000,
+ "ralenti": 100,
+ "trajet_tuyau_deg": {
+  "normal": 45
+ },
+ "legende_tiktok": "Pourquoi la Yamaha R1 sonne comme un V8 ? 🔊 #yamaha #r1 #crossplane #moto #asmr",
+ "geometrie": {
+  "type": "ligne",
+  "echappement": "un_cote",
+  "cylindres": [
+   {
+    "num": 1,
+    "banc": "c",
+    "x": 1.5,
+    "allumage": 0,
+    "couleur": "orange",
+    "pan": -0.6,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 2,
+    "banc": "c",
+    "x": 0.5,
+    "allumage": 450,
+    "couleur": "orange",
+    "pan": -0.2,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 3,
+    "banc": "c",
+    "x": -0.5,
+    "allumage": 270,
+    "couleur": "bleu",
+    "pan": 0.2,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 4,
+    "banc": "c",
+    "x": -1.5,
+    "allumage": 540,
+    "couleur": "bleu",
+    "pan": 0.6,
+    "note": 0,
+    "force": 1.0
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "duree": 3.0,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "POURQUOI LA YAMAHA R1",
+     "blanc"
+    ],
+    [
+     "SONNE COMME UN V8 ?",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.0,
+   "vitesse": "ralenti",
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "RALENTI x100",
+     "blanc"
+    ]
+   ],
+   "hud": "RALENTI"
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus_avant",
+   "texte": [
+    [
+     "4 CYLINDRES EN LIGNE…",
+     "blanc"
+    ],
+    [
+     "MAIS VILEBREQUIN EN CROIX",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "orbite_cote",
+   "texte": [
+    [
+     "CHAQUE MANETON",
+     "blanc"
+    ],
+    [
+     "DÉCALÉ DE 90°",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "ÉCARTS : 270°, 180°,",
+     "blanc"
+    ],
+    [
+     "90°, 180°",
+     "orange"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus",
+   "texte": [
+    [
+     "LE MÊME RYTHME QU'UN",
+     "blanc"
+    ],
+    [
+     "CÔTÉ DE V8 AMÉRICAIN",
+     "rouge"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "VENU DE LA MOTOGP,",
+     "blanc"
+    ],
+    [
+     "SUR LA ROUTE EN 2009",
+     "bleu"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "sous_collecteurs",
+   "texte": [
+    [
+     "UN 4 CYLINDRES",
+     "blanc"
+    ],
+    [
+     "QUI BOITE EXPRÈS",
+     "rouge"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "collecteur",
+     "COLLECTEUR"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 2,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x2",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 4,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x4",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.8,
+   "vitesse": 8,
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "x8 : 16 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.2,
+   "vitesse": "reel",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "200 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_dessus",
+   "texte": [
+    [
+     "LE GRONDEMENT",
+     "blanc"
+    ],
+    [
+     "CROSSPLANE",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "QUEL MOTEUR ENSUITE ?",
+     "blanc"
+    ]
+   ]
+  }
+ ]
+}

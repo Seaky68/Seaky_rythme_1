@@ -1,0 +1,14 @@
+{
+  "name": "meca-rythme",
+  "private": true,
+  "scripts": {
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549",
+    "three": "^0.170.0"
+  }
+}

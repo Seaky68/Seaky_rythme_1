@@ -1,0 +1,229 @@
+{
+ "id": "mono",
+ "titre": "Le monocylindre",
+ "tr_min_reel": 3000,
+ "ralenti": 50,
+ "trajet_tuyau_deg": {
+  "normal": 45
+ },
+ "legende_tiktok": "Pourquoi un monocylindre fait « poum-poum » ? 🔊 #moto #monocylindre #mecanique #asmr",
+ "geometrie": {
+  "type": "ligne",
+  "echappement": "un_cote",
+  "cylindres": [
+   {
+    "num": 1,
+    "banc": "c",
+    "x": 0.0,
+    "allumage": 0,
+    "couleur": "orange",
+    "pan": 0.0,
+    "note": 0,
+    "force": 1.0
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "duree": 3.0,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "POURQUOI UN MONOCYLINDRE",
+     "blanc"
+    ],
+    [
+     "FAIT « POUM-POUM » ?",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.0,
+   "vitesse": "ralenti",
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "RALENTI x50",
+     "blanc"
+    ]
+   ],
+   "hud": "RALENTI"
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus_avant",
+   "texte": [
+    [
+     "UN SEUL CYLINDRE :",
+     "blanc"
+    ],
+    [
+     "LE MOTEUR LE PLUS SIMPLE",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "orbite_cote",
+   "texte": [
+    [
+     "UNE SEULE EXPLOSION",
+     "blanc"
+    ],
+    [
+     "TOUS LES 2 TOURS",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "LE RESTE DU TEMPS,",
+     "blanc"
+    ],
+    [
+     "IL TOURNE SUR SON ÉLAN",
+     "bleu"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "C'EST LE VOLANT MOTEUR",
+     "blanc"
+    ],
+    [
+     "QUI GARDE L'ÉLAN",
+     "orange"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "volant",
+     "VOLANT MOTEUR"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "UN COUP… PUIS TROIS TEMPS",
+     "blanc"
+    ],
+    [
+     "DE SILENCE",
+     "rouge"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "sous_collecteurs",
+   "texte": [
+    [
+     "UN SEUL TUYAU,",
+     "blanc"
+    ],
+    [
+     "UNE SEULE NOTE",
+     "bleu"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "collecteur",
+     "ÉCHAPPEMENT"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 2,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x2",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 4,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x4",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.8,
+   "vitesse": 8,
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "x8 : 4 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.2,
+   "vitesse": "reel",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "25 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_dessus",
+   "texte": [
+    [
+     "ÇA, C'EST LE",
+     "blanc"
+    ],
+    [
+     "TOC-TOC DU MONO",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "QUEL MOTEUR ENSUITE ?",
+     "blanc"
+    ]
+   ]
+  }
+ ]
+}

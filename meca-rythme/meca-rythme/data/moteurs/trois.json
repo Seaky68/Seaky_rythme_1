@@ -1,0 +1,243 @@
+{
+ "id": "trois",
+ "titre": "Le 3 cylindres",
+ "tr_min_reel": 3000,
+ "ralenti": 50,
+ "trajet_tuyau_deg": {
+  "normal": 45
+ },
+ "legende_tiktok": "Pourquoi un 3 cylindres sonne si bizarre ? 🎧 #3cylindres #moteur #mecanique #asmr",
+ "geometrie": {
+  "type": "ligne",
+  "echappement": "un_cote",
+  "cylindres": [
+   {
+    "num": 1,
+    "banc": "c",
+    "x": 1.0,
+    "allumage": 0,
+    "couleur": "orange",
+    "pan": -0.6,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 2,
+    "banc": "c",
+    "x": 0.0,
+    "allumage": 240,
+    "couleur": "bleu",
+    "pan": 0.0,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 3,
+    "banc": "c",
+    "x": -1.0,
+    "allumage": 480,
+    "couleur": "rouge",
+    "pan": 0.6,
+    "note": 0,
+    "force": 1.0
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "duree": 3.0,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "POURQUOI UN 3 CYLINDRES",
+     "blanc"
+    ],
+    [
+     "SONNE SI BIZARRE ?",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.0,
+   "vitesse": "ralenti",
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "RALENTI x50",
+     "blanc"
+    ]
+   ],
+   "hud": "RALENTI"
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus_avant",
+   "texte": [
+    [
+     "3 CYLINDRES EN LIGNE",
+     "blanc"
+    ],
+    [
+     "UN NOMBRE IMPAIR",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "orbite_cote",
+   "texte": [
+    [
+     "UNE EXPLOSION TOUS LES 240°",
+     "blanc"
+    ],
+    [
+     "720° ÷ 3",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "3 COUPS PAR CYCLE",
+     "blanc"
+    ],
+    [
+     "SUR UN BEAT À 4 TEMPS",
+     "orange"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus",
+   "texte": [
+    [
+     "3 CONTRE 4 :",
+     "blanc"
+    ],
+    [
+     "UN TRIOLET",
+     "rouge"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "COMME UN 6 EN LIGNE",
+     "blanc"
+    ],
+    [
+     "COUPÉ EN DEUX",
+     "bleu"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "sous_collecteurs",
+   "texte": [
+    [
+     "UN RONRONNEMENT",
+     "blanc"
+    ],
+    [
+     "QUI NE RESSEMBLE À RIEN",
+     "bleu"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "collecteur",
+     "COLLECTEUR"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 2,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x2",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 4,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x4",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.8,
+   "vitesse": 8,
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "x8 : 12 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.2,
+   "vitesse": "reel",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "75 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_dessus",
+   "texte": [
+    [
+     "LE RONRON",
+     "blanc"
+    ],
+    [
+     "DU 3 CYLINDRES",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "QUEL MOTEUR ENSUITE ?",
+     "blanc"
+    ]
+   ]
+  }
+ ]
+}

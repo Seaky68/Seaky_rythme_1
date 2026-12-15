@@ -1,0 +1,338 @@
+{
+ "id": "v12",
+ "titre": "Le V12 Ferrari",
+ "tr_min_reel": 6000,
+ "ralenti": 100,
+ "trajet_tuyau_deg": {
+  "normal": 45
+ },
+ "legende_tiktok": "Pourquoi un V12 Ferrari chante comme ça ? 🎧 #ferrari #v12 #moteur #mecanique #asmr",
+ "geometrie": {
+  "type": "V",
+  "angle_v": 60,
+  "echappement": "par_banc",
+  "cylindres": [
+   {
+    "num": 1,
+    "banc": "d",
+    "x": 2.5,
+    "allumage": 0,
+    "couleur": "orange",
+    "pan": 0.8,
+    "note": 12,
+    "force": 1.0
+   },
+   {
+    "num": 2,
+    "banc": "d",
+    "x": 1.5,
+    "allumage": 480,
+    "couleur": "orange",
+    "pan": 0.8,
+    "note": 12,
+    "force": 1.0
+   },
+   {
+    "num": 3,
+    "banc": "d",
+    "x": 0.5,
+    "allumage": 240,
+    "couleur": "orange",
+    "pan": 0.8,
+    "note": 12,
+    "force": 1.0
+   },
+   {
+    "num": 4,
+    "banc": "d",
+    "x": -0.5,
+    "allumage": 600,
+    "couleur": "orange",
+    "pan": 0.8,
+    "note": 12,
+    "force": 1.0
+   },
+   {
+    "num": 5,
+    "banc": "d",
+    "x": -1.5,
+    "allumage": 120,
+    "couleur": "orange",
+    "pan": 0.8,
+    "note": 12,
+    "force": 1.0
+   },
+   {
+    "num": 6,
+    "banc": "d",
+    "x": -2.5,
+    "allumage": 360,
+    "couleur": "orange",
+    "pan": 0.8,
+    "note": 12,
+    "force": 1.0
+   },
+   {
+    "num": 7,
+    "banc": "g",
+    "x": -2.8,
+    "allumage": 60,
+    "couleur": "bleu",
+    "pan": -0.8,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 8,
+    "banc": "g",
+    "x": -1.8,
+    "allumage": 540,
+    "couleur": "bleu",
+    "pan": -0.8,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 9,
+    "banc": "g",
+    "x": -0.8,
+    "allumage": 300,
+    "couleur": "bleu",
+    "pan": -0.8,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 10,
+    "banc": "g",
+    "x": 0.2,
+    "allumage": 660,
+    "couleur": "bleu",
+    "pan": -0.8,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 11,
+    "banc": "g",
+    "x": 1.2,
+    "allumage": 180,
+    "couleur": "bleu",
+    "pan": -0.8,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 12,
+    "banc": "g",
+    "x": 2.2,
+    "allumage": 420,
+    "couleur": "bleu",
+    "pan": -0.8,
+    "note": 0,
+    "force": 1.0
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "duree": 3.0,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "POURQUOI UN V12 FERRARI",
+     "blanc"
+    ],
+    [
+     "CHANTE COMME ÇA ?",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.0,
+   "vitesse": "ralenti",
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "RALENTI x100",
+     "blanc"
+    ]
+   ],
+   "hud": "RALENTI"
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus_avant",
+   "texte": [
+    [
+     "12 CYLINDRES EN V À 60°",
+     "blanc"
+    ],
+    [
+     "LE V12 CLASSIQUE",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "orbite_cote",
+   "texte": [
+    [
+     "UNE EXPLOSION TOUS LES 60°",
+     "blanc"
+    ],
+    [
+     "720° ÷ 12",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "ORDRE D'ALLUMAGE",
+     "blanc"
+    ],
+    [
+     "1-7-5-11-3-9-6-12-2-8-4-10",
+     "orange"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "sous_collecteurs",
+   "texte": [
+    [
+     "CHAQUE CÔTÉ EST",
+     "blanc"
+    ],
+    [
+     "UN 6 EN LIGNE COMPLET",
+     "bleu"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "collecteur_g",
+     "CÔTÉ GAUCHE"
+    ],
+    [
+     "collecteur_d",
+     "CÔTÉ DROIT"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "12 COUPS PAR CYCLE :",
+     "blanc"
+    ],
+    [
+     "LES TRIOLETS SE SERRENT",
+     "rouge"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "LES COUPS SE FONDENT",
+     "blanc"
+    ],
+    [
+     "EN UNE SEULE NOTE",
+     "bleu"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 2,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x2",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 4,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x4",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.8,
+   "vitesse": 8,
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "x8 : 48 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.2,
+   "vitesse": "reel",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "600 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_dessus",
+   "texte": [
+    [
+     "LE CHANT",
+     "blanc"
+    ],
+    [
+     "DU V12",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "QUEL MOTEUR ENSUITE ?",
+     "blanc"
+    ]
+   ]
+  }
+ ]
+}

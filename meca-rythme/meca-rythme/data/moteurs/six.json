@@ -1,0 +1,273 @@
+{
+ "id": "six",
+ "titre": "Le 6 cylindres en ligne",
+ "tr_min_reel": 3000,
+ "ralenti": 50,
+ "trajet_tuyau_deg": {
+  "normal": 45
+ },
+ "legende_tiktok": "Pourquoi le 6 en ligne sonne si soyeux ? 🎧 #bmw #6cylindres #moteur #mecanique #asmr",
+ "geometrie": {
+  "type": "ligne",
+  "echappement": "un_cote",
+  "cylindres": [
+   {
+    "num": 1,
+    "banc": "c",
+    "x": 2.5,
+    "allumage": 0,
+    "couleur": "orange",
+    "pan": -0.7,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 2,
+    "banc": "c",
+    "x": 1.5,
+    "allumage": 480,
+    "couleur": "orange",
+    "pan": -0.41999999999999993,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 3,
+    "banc": "c",
+    "x": 0.5,
+    "allumage": 240,
+    "couleur": "orange",
+    "pan": -0.1399999999999999,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 4,
+    "banc": "c",
+    "x": -0.5,
+    "allumage": 600,
+    "couleur": "bleu",
+    "pan": 0.14000000000000012,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 5,
+    "banc": "c",
+    "x": -1.5,
+    "allumage": 120,
+    "couleur": "bleu",
+    "pan": 0.42000000000000015,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 6,
+    "banc": "c",
+    "x": -2.5,
+    "allumage": 360,
+    "couleur": "bleu",
+    "pan": 0.7000000000000002,
+    "note": 0,
+    "force": 1.0
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "duree": 3.0,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "POURQUOI LE 6 EN LIGNE",
+     "blanc"
+    ],
+    [
+     "SONNE SI SOYEUX ?",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.0,
+   "vitesse": "ralenti",
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "RALENTI x50",
+     "blanc"
+    ]
+   ],
+   "hud": "RALENTI"
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus_avant",
+   "texte": [
+    [
+     "6 CYLINDRES EN LIGNE",
+     "blanc"
+    ],
+    [
+     "LA SPÉCIALITÉ DE BMW",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "orbite_cote",
+   "texte": [
+    [
+     "UNE EXPLOSION TOUS LES 120°",
+     "blanc"
+    ],
+    [
+     "720° ÷ 6",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "ORDRE D'ALLUMAGE",
+     "blanc"
+    ],
+    [
+     "1-5-3-6-2-4",
+     "orange"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus",
+   "texte": [
+    [
+     "L'AVANT ET L'ARRIÈRE",
+     "orange"
+    ],
+    [
+     "S'ÉQUILIBRENT PARFAITEMENT",
+     "bleu"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "6 COUPS PAR CYCLE :",
+     "blanc"
+    ],
+    [
+     "UN DOUBLE TRIOLET",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "sous_collecteurs",
+   "texte": [
+    [
+     "PRESQUE AUCUNE VIBRATION,",
+     "blanc"
+    ],
+    [
+     "UN SON TOUT LISSE",
+     "bleu"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "collecteur",
+     "COLLECTEUR"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 2,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x2",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 4,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x4",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.8,
+   "vitesse": 8,
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "x8 : 24 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.2,
+   "vitesse": "reel",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "150 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_dessus",
+   "texte": [
+    [
+     "LE CHANT SOYEUX",
+     "blanc"
+    ],
+    [
+     "DU 6 EN LIGNE",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "QUEL MOTEUR ENSUITE ?",
+     "blanc"
+    ]
+   ]
+  }
+ ]
+}

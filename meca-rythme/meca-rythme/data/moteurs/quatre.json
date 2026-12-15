@@ -1,0 +1,253 @@
+{
+ "id": "quatre",
+ "titre": "Le 4 cylindres de tous les jours",
+ "tr_min_reel": 3000,
+ "ralenti": 50,
+ "trajet_tuyau_deg": {
+  "normal": 45
+ },
+ "legende_tiktok": "Pourquoi une citadine sonne si banal ? 🔊 #moteur #4cylindres #mecanique #asmr",
+ "geometrie": {
+  "type": "ligne",
+  "echappement": "un_cote",
+  "cylindres": [
+   {
+    "num": 1,
+    "banc": "c",
+    "x": 1.5,
+    "allumage": 0,
+    "couleur": "orange",
+    "pan": -0.6,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 2,
+    "banc": "c",
+    "x": 0.5,
+    "allumage": 540,
+    "couleur": "orange",
+    "pan": -0.2,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 3,
+    "banc": "c",
+    "x": -0.5,
+    "allumage": 180,
+    "couleur": "orange",
+    "pan": 0.2,
+    "note": 0,
+    "force": 1.0
+   },
+   {
+    "num": 4,
+    "banc": "c",
+    "x": -1.5,
+    "allumage": 360,
+    "couleur": "orange",
+    "pan": 0.6,
+    "note": 0,
+    "force": 1.0
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "duree": 3.0,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "POURQUOI UNE CITADINE",
+     "blanc"
+    ],
+    [
+     "SONNE SI BANAL ?",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.0,
+   "vitesse": "ralenti",
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "RALENTI x50",
+     "blanc"
+    ]
+   ],
+   "hud": "RALENTI"
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus_avant",
+   "texte": [
+    [
+     "4 CYLINDRES EN LIGNE :",
+     "blanc"
+    ],
+    [
+     "LE PLUS RÉPANDU",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "orbite_cote",
+   "texte": [
+    [
+     "ORDRE D'ALLUMAGE",
+     "blanc"
+    ],
+    [
+     "1-3-4-2",
+     "orange"
+    ]
+   ]
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_cote",
+   "texte": [
+    [
+     "UNE EXPLOSION TOUS LES 180°",
+     "blanc"
+    ],
+    [
+     "PILE SUR LE TEMPS",
+     "bleu"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "dessus",
+   "texte": [
+    [
+     "AUCUN DÉCALAGE,",
+     "blanc"
+    ],
+    [
+     "AUCUN SWING",
+     "rouge"
+    ]
+   ],
+   "diagramme": true
+  },
+  {
+   "duree": 4.0,
+   "vitesse": "ralenti",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "TOUS LES TUYAUX",
+     "blanc"
+    ],
+    [
+     "SE REJOIGNENT",
+     "bleu"
+    ]
+   ]
+  },
+  {
+   "duree": 3.5,
+   "vitesse": "ralenti",
+   "plan": "sous_collecteurs",
+   "texte": [
+    [
+     "RÉGULIER = EFFICACE…",
+     "blanc"
+    ],
+    [
+     "MAIS SANS CARACTÈRE",
+     "rouge"
+    ]
+   ],
+   "etiquettes": [
+    [
+     "collecteur",
+     "COLLECTEUR"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 2,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x2",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.6,
+   "vitesse": 4,
+   "plan": "heros_haut",
+   "texte": [
+    [
+     "x4",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 1.8,
+   "vitesse": 8,
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "x8 : 16 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.2,
+   "vitesse": "reel",
+   "plan": "heros_proche",
+   "texte": [
+    [
+     "100 PAR SECONDE",
+     "blanc"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_dessus",
+   "texte": [
+    [
+     "LE BOURDONNEMENT",
+     "blanc"
+    ],
+    [
+     "DU 4 CYLINDRES",
+     "rouge"
+    ]
+   ]
+  },
+  {
+   "duree": 2.6,
+   "vitesse": "reel",
+   "plan": "heros_bas",
+   "texte": [
+    [
+     "QUEL MOTEUR ENSUITE ?",
+     "blanc"
+    ]
+   ]
+  }
+ ]
+}
